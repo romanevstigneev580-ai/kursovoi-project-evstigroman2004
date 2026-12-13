@@ -1,0 +1,37 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:AvaloniaSchool.Models"
+        x:Class="AvaloniaSchool.Views.LessonsWindow"
+        Title="Расписание"
+        Width="500" Height="400">
+        <StackPanel Margin="30" Spacing="20">
+             <TextBlock Name="TitleText"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Center"/>
+             <Button Content="Открыть расписание"
+                     Click="OnLoadLessonClick"
+                     HorizontalAlignment="Center"
+                     Padding="10"/>
+             <ListBox Name="LessonsListBox" Height="350">
+                      <ListBox.ItemTemplate>
+                          <DataTemplate x:DataType="models:LessonResponse">
+                              <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,2">
+                                  <StackPanel Spacing="4">
+                                      <TextBlock Text="{Binding SubjectsTitle}" FontWeight="Bold" FontSize="20"/>
+                                      <TextBlock Text="{Binding ClassesName}" FontSize="16"/>
+                                      <TextBlock FontSize="12" Foreground="Gray">
+                                          <TextBlock.Text>
+                                              <MultiBinding StringFormat="{}{0} в {1}">
+                                                  <Binding Path="LessonsDate"/>
+                                                  <Binding Path="LessonsStartTime"></Binding>
+                                              </MultiBinding>
+                                          </TextBlock.Text>
+                                      </TextBlock>
+                                  </StackPanel>
+                              </Border>
+                          </DataTemplate>
+                      </ListBox.ItemTemplate>
+             </ListBox>
+        </StackPanel>
+</Window>

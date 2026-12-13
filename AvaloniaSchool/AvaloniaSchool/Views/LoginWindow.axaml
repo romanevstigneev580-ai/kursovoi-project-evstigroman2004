@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaSchool.Views.LoginWindow"
+        Title="AvaloniaSchool"
+        Width="1100" Height="600">
+    <StackPanel Margin="20" Spacing="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+        <TextBlock Text="Авторизация"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="Логин"/>
+        <TextBox Name="LoginTextBox" PlaceholderText="Введите ваш логин"/>
+        
+        <TextBlock Text="Пароль: "></TextBlock>
+        <TextBox Name="PasswordTextBox" PlaceholderText="Введите ваш пароль"></TextBox>
+        
+        <TextBlock Name="ErrorTextBlock"
+                   Foreground="Red"
+                   IsVisible="False"/>
+        
+        <Button Content="Войти"
+                Click="OnLoginClick"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="10"/>
+    </StackPanel>
+</Window>

@@ -1,0 +1,38 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaSchool.Views.PosechenieWindow"
+        Title="Отметка посещаемости"
+        Width="450" Height="400">
+    <StackPanel Margin="30" Spacing="20" HorizontalAlignment="Center">
+        <TextBlock Text="Отметить посещаемость"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+        
+        <TextBlock Text="ID урока: "/>
+        <TextBox Name="LessonIdTextBox" PlaceholderText="Например: 1"/>
+        
+        <TextBlock Text="ID учащегося: "/>
+        <TextBox Name="StudentIdTextBox" PlaceholderText="Например: 5"/>
+        
+        <TextBlock Text="Статус: "/>
+        <ComboBox Name="StatusComboBox" PlaceholderText="Выберите статус">
+            <ComboBoxItem>+</ComboBoxItem>
+            <ComboBoxItem>Н</ComboBoxItem>
+            <ComboBoxItem>О</ComboBoxItem>
+            <ComboBoxItem>Б</ComboBoxItem>
+            <ComboBoxItem>У</ComboBoxItem>
+        </ComboBox>
+        
+        <TextBlock Name="ResultTextBlock"
+                   Foreground="Green"
+                   IsVisible="False"
+                   HorizontalAlignment="Center"/>
+        
+        <Button Content="Отметить"
+                Click="OnMarkClick"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Padding="10"/> 
+    </StackPanel>
+</Window>

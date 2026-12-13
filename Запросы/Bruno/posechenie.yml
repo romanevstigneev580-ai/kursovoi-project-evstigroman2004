@@ -1,0 +1,24 @@
+info:
+  name: posechenie
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:5144/api/posechenie
+  body:
+    type: json
+    data: |-
+      {
+        "LessonsId": "1",
+        "StudentsId": "8",
+        "Status": "Н"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
