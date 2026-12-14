@@ -69,25 +69,8 @@ public class API
         var response = await _client.PostAsync("/api/posechenie", content);
         return response.IsSuccessStatusCode;
     }
-
-    public async Task<List<ReportResponse>?> GetReportAsync(int lessonId)
-    {
-        try
-        {
-            var response = await _client.GetAsync($"/api/posechenie/report/{lessonId}");
-            
-            if (!response.IsSuccessStatusCode)
-                return null;
-
-            var json = await response.Content.ReadAsStringAsync();
-            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            return JsonSerializer.Deserialize<List<ReportResponse>>(json, options);
-        }
-        catch
-        {
-            return null;
-        }
-    }
+    
+    
     public async Task<List<StudentResponse>?> GetStudentsAsync(int classId)
     {
         try

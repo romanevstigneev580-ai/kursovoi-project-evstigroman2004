@@ -21,3 +21,4 @@
 
 ## Курсовой проект
 * [Документ](./kursovoiproject.docx)
+* [Презентация](Презентация%20Microsoft%20PowerPoint.pptx)
