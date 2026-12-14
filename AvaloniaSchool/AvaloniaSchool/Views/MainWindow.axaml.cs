@@ -16,8 +16,7 @@ public partial class MainWindow : Window
         
         WelcomeText.Text = "Добро пожаловать, " + fullName + "!";
         RoleText.Text = "Роль: " + role;
-
-        // Показываем кнопку отчёта только админу
+        
         if (ReportButton != null)
         {
             ReportButton.IsVisible = (role == "admin");
@@ -31,7 +30,7 @@ public partial class MainWindow : Window
 
     private void OnPosechenieClick(object? sender, RoutedEventArgs e)
     {
-        new PosechenieWindow().Show();
+        new PosechenieWindow(_teacherId).Show();
     }
 
     private void OnReportClick(object? sender, RoutedEventArgs e)

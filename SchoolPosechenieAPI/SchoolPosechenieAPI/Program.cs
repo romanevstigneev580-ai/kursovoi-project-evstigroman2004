@@ -37,7 +37,8 @@ app.MapGet("/api/lessons/teacher/{teacherId}", async (int teacherId, SchoolDbCon
             l.LessonsDate,
             l.LessonsStartTime,
             l.Subjects.SubjectsTitle,
-            l.Classes.ClassesName
+            l.Classes.ClassesName,
+            l.ClassesId  
         ))
         .ToListAsync();
     return Results.Ok(lessons);
@@ -78,16 +79,49 @@ app.MapGet("/api/posechenie/report/{lessonId}", async (int lessonId, SchoolDbCon
     var report = await db.Posechenies
         .Where(p => p.LessonsId == lessonId)
         .Include(p => p.Students)
-        .Select(p => new
-        {
-            StudentId = p.StudentsId,
-            LastName = p.Students.StudentsLastname,
-            FirstName = p.Students.StudentsFirstname,
-            Status = p.Status
-        })
+        .OrderBy(p => p.Students.StudentsLastname) 
+        .Select(p => new StudentResponse(
+            p.StudentsId,
+            p.Students.StudentsLastname,
+            p.Students.StudentsFirstname,
+            p.Status
+        ))
         .ToListAsync();
 
     return Results.Ok(report);
+});
+
+app.MapGet("/api/students/class/{classId}", async (int classId, SchoolDbContext db) =>
+{
+    var students = await db.Students
+        .Where(s => s.ClassesId == classId)
+        .OrderBy(s => s.StudentsLastname)
+        .Select(s => new StudentResponse(
+            s.StudentsId,
+            s.StudentsLastname,
+            s.StudentsFirstname,
+            ""
+        ))
+        .ToListAsync();
+
+    return Results.Ok(students);
+});
+
+app.MapGet("/api/lessons/all", async (SchoolDbContext db) =>
+{
+    var lessons = await db.Lessons
+        .OrderByDescending(l => l.LessonsDate)
+        .Select(l => new LessonResponse(
+            l.LessonsId,
+            l.LessonsDate,
+            l.LessonsStartTime,
+            l.Subjects.SubjectsTitle,
+            l.Classes.ClassesName,
+            l.ClassesId
+        ))
+        .ToListAsync();
+
+    return Results.Ok(lessons);
 });
 
 app.Run();

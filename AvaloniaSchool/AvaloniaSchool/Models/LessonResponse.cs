@@ -9,4 +9,5 @@ public class LessonResponse
     public TimeOnly LessonsStartTime { get; set; }
     public string SubjectsTitle { get; set; } = "";
     public string ClassesName { get; set; } = "";
+    public int ClassesId { get; set; } 
 }

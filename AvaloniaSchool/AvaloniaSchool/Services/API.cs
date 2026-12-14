@@ -88,4 +88,55 @@ public class API
             return null;
         }
     }
+    public async Task<List<StudentResponse>?> GetStudentsAsync(int classId)
+    {
+        try
+        {
+            var response = await _client.GetAsync($"/api/students/class/{classId}");
+            if (!response.IsSuccessStatusCode)
+                return null;
+
+            var json = await response.Content.ReadAsStringAsync();
+            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            return JsonSerializer.Deserialize<List<StudentResponse>>(json, options);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+    public async Task<List<LessonResponse>?> GetAllLessonsAsync()
+    {
+        try
+        {
+            var response = await _client.GetAsync("/api/lessons/all");
+            if (!response.IsSuccessStatusCode)
+                return null;
+
+            var json = await response.Content.ReadAsStringAsync();
+            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            return JsonSerializer.Deserialize<List<LessonResponse>>(json, options);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+    public async Task<List<StudentResponse>?> ReportAsync(int lessonId)
+    {
+        try
+        {
+            var response = await _client.GetAsync($"/api/posechenie/report/{lessonId}");
+            if (!response.IsSuccessStatusCode)
+                return null;
+
+            var json = await response.Content.ReadAsStringAsync();
+            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            return JsonSerializer.Deserialize<List<StudentResponse>>(json, options);
+        }
+        catch
+        {
+            return null;
+        }
+    }
 }

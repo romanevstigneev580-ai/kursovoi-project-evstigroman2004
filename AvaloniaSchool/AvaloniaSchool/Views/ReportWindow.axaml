@@ -9,10 +9,22 @@
                    FontSize="22" FontWeight="Bold" 
                    HorizontalAlignment="Center" Margin="0,0,0,20"/>
         
-        <TextBlock Text="ID урока:" FontSize="14"/>
-        <TextBox Name="LessonIdTextBox" 
-                 PlaceholderText="Введите ID урока" 
-                 Padding="10"/>
+        <TextBlock Text="Урок:"/>
+        <ComboBox Name="LessonsComboBox" PlaceholderText="Выберите урок">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="models:LessonResponse">
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} - {1} ({2})">
+                                <Binding Path="SubjectsTitle"/>
+                                <Binding Path="ClassesName"/>
+                                <Binding Path="LessonsDate"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
         
         <Button Content="Сформировать отчёт" 
                 Click="OnGenerateReportClick"
@@ -20,15 +32,21 @@
                 HorizontalContentAlignment="Center"
                 Padding="10" Margin="0,10,0,0"/>
         
-        <ListBox Name="ReportListBox" Height="250" Margin="0,15,0,0">
+        <TextBlock Name="ResultTextBlock" 
+                   IsVisible="False" 
+                   Foreground="Red"
+                   HorizontalAlignment="Center"/>
+        
+        <ListBox Name="ReportListBox"
+                 Height="300"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
             <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="models:ReportResponse">
-                    <Border BorderBrush="Gray" BorderThickness="1"
-                            Padding="10" Margin="0,2" CornerRadius="4">
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding LastName}" FontWeight="Bold" FontSize="16"/>
-                            <TextBlock Text="{Binding FirstName}" FontSize="14"/>
-                            <TextBlock Text="{Binding Status}" FontSize="14" FontWeight="Bold"/>
+                <DataTemplate x:DataType="models:StudentResponse">
+                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8" Margin="4">
+                        <StackPanel>
+                            <TextBlock Text="{Binding StudentsLastname}" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="{Binding StudentsFirstname}" FontSize="12"/>
+                            <TextBlock Text="{Binding Status}" FontSize="12" Foreground="Green"/>
                         </StackPanel>
                     </Border>
                 </DataTemplate>

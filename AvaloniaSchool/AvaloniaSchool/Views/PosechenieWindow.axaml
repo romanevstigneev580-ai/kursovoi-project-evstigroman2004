@@ -1,6 +1,7 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="AvaloniaSchool.Views.PosechenieWindow"
+        xmlns:models="using:AvaloniaSchool.Models"
         Title="Отметка посещаемости"
         Width="450" Height="400">
     <StackPanel Margin="30" Spacing="20" HorizontalAlignment="Center">
@@ -9,11 +10,39 @@
                    FontWeight="Bold"
                    HorizontalAlignment="Center"/>
         
-        <TextBlock Text="ID урока: "/>
-        <TextBox Name="LessonIdTextBox" PlaceholderText="Например: 1"/>
+        <ComboBox Name="LessonsComboBox" 
+                  PlaceholderText="Выберите урок"
+                  SelectionChanged="LessonsComboBox_SelectionChanged">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="models:LessonResponse">
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} - {1} ({2})">
+                                <Binding Path="SubjectsTitle"/>
+                                <Binding Path="ClassesName"/>
+                                <Binding Path="LessonsDate"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
         
-        <TextBlock Text="ID учащегося: "/>
-        <TextBox Name="StudentIdTextBox" PlaceholderText="Например: 5"/>
+        <TextBlock Text="Учащийся:"/>
+        <ComboBox Name="StudentsComboBox" PlaceholderText="Выберите ученика">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="models:StudentResponse">
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} {1}">
+                                <Binding Path="StudentsLastname"/>
+                                <Binding Path="StudentsFirstname"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
         
         <TextBlock Text="Статус: "/>
         <ComboBox Name="StatusComboBox" PlaceholderText="Выберите статус">

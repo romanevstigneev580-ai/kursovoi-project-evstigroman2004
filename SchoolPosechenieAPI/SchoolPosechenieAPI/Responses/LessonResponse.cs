@@ -5,5 +5,6 @@ public record LessonResponse(
     DateOnly LessonsDate,
     TimeOnly  LessonsStartTime,
     string SubjectsTitle,
-    string ClassesName
+    string ClassesName,
+    int ClassesId  
 );

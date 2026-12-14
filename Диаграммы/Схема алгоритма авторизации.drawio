@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" scale="1" border="0">
+  <diagram name="Страница-1" id="jhv31kzjrJd-fR9ikN1J">
+    <mxGraphModel dx="1202" dy="725" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Q050rP9mmwKgx4L--7qF-190" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Начало" vertex="1">
+          <mxGeometry height="70" width="126" x="310" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-191" parent="1" style="shape=parallelogram;html=1;strokeWidth=2;perimeter=parallelogramPerimeter;whiteSpace=wrap;rounded=1;arcSize=12;size=0.23;" value="Ввод логин&lt;div&gt;Ввод пароль&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="283" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-192" edge="1" parent="1" source="Q050rP9mmwKgx4L--7qF-190" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Q050rP9mmwKgx4L--7qF-191">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-209" edge="1" parent="1" source="Q050rP9mmwKgx4L--7qF-193" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Q050rP9mmwKgx4L--7qF-208">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-193" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Если логин и&amp;nbsp;&lt;div&gt;пароль верные&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="136" x="305" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-194" edge="1" parent="1" source="Q050rP9mmwKgx4L--7qF-191" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Q050rP9mmwKgx4L--7qF-193">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-196" edge="1" parent="1" source="Q050rP9mmwKgx4L--7qF-193" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="njcDezFllTjrzgJeG-2C-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="373" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rhKEXIdH1AXl9Gwohdgw-1" edge="1" parent="1" source="Q050rP9mmwKgx4L--7qF-208" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Q050rP9mmwKgx4L--7qF-191">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-208" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Показать &quot;Неверный логин или пароль&quot;" vertex="1">
+          <mxGeometry height="60" width="150" x="520" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-214" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Нет" vertex="1">
+          <mxGeometry height="30" width="60" x="451" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="Q050rP9mmwKgx4L--7qF-215" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Да" vertex="1">
+          <mxGeometry height="30" width="60" x="330" y="693" as="geometry" />
+        </mxCell>
+        <mxCell id="njcDezFllTjrzgJeG-2C-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Вход успешно вошли" vertex="1">
+          <mxGeometry height="60" width="169" x="288.5" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="njcDezFllTjrzgJeG-2C-2" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Конец" vertex="1">
+          <mxGeometry height="60" width="100" x="323" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="njcDezFllTjrzgJeG-2C-3" edge="1" parent="1" source="njcDezFllTjrzgJeG-2C-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="njcDezFllTjrzgJeG-2C-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
